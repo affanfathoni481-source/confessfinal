@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confession</title>
+
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffc0cb, #ffe4ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: 0.8s;
+  position: relative;
+}
+
+body.bg-change {
+  background: linear-gradient(135deg, #a18cd1, #6a4c93);
+}
+
+/* container utama */
+.wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  z-index: 10;
+}
+
+/* box utama */
+.box {
+  width: 120px;
+  height: 120px;
+  background: #ff6f91;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.box:hover {
+  transform: scale(1.05);
+}
+
+/* box kedua */
+.flower-box {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: red;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.flower-box:hover {
+  transform: scale(1.05);
+}
+
+/* message */
+.message {
+  position: absolute;
+  top: 60%;
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transition: 0.6s;
+}
+
+.message.show {
+  opacity: 1;
+}
+
+/* bunga */
+.flower {
+  position: absolute;
+  font-size: 20px;
+  animation: fall linear forwards;
+  z-index: 20;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* jalan */
+.road {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: #444;
+}
+
+/* pohon */
+.tree {
+  position: absolute;
+  bottom: 120px;
+}
+
+.tree.left { left: 10%; }
+.tree.right { right: 10%; }
+
+.trunk {
+  width: 12px;
+  height: 40px;
+  background: #5a3825;
+  margin: auto;
+}
+
+.leaf {
+  width: 50px;
+  height: 50px;
+  background: #ff85a2;
+  border-radius: 50%;
+}
+
+/* lampu */
+.lamp {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.pole {
+  width: 6px;
+  height: 70px;
+  background: #ccc;
+  margin: auto;
+}
+
+.light {
+  width: 20px;
+  height: 20px;
+  background: #fff3b0;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #fff3b0;
+  margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <!-- box utama -->
+  <div class="box" onclick="openBox()">Buka Mystery 💖</div>
+
+  <!-- box bunga -->
+  <div class="flower-box" onclick="showFlowers()">click here</div>
+</div>
+
+<div class="message" id="msg">
+  aku mencintai mu dari segala kekurangan dan kelebihan mu
+</div>
+
+<div class="road"></div>
+
+<div class="tree left">
+  <div class="leaf"></div>
+  <div class="trunk"></div>
+</div>
+
+<div class="tree right">
+  <div class="leaf"></div>
+  <div class="trunk"></div>
+</div>
+
+<div class="lamp">
+  <div class="light"></div>
+  <div class="pole"></div>
+</div>
+
+<script>
+function openBox() {
+  document.getElementById('msg').classList.add('show');
+  document.body.classList.add('bg-change');
+}
+
+/* bunga jatuh */
+function showFlowers() {
+  for (let i = 0; i < 40; i++) {
+    let f = document.createElement('div');
+    f.className = 'flower';
+    f.innerHTML = '🌸';
+
+    f.style.left = Math.random()*window.innerWidth + 'px';
+    f.style.top = '-10px';
+
+    f.style.animationDuration = (Math.random()*3+2)+'s';
+
+    document.body.appendChild(f);
+
+    setTimeout(()=>f.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
